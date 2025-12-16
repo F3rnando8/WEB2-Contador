@@ -1,0 +1,315 @@
+/* =====================================
+   RESET Y VARIABLES (TEMA OSCURO)
+   ===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Colores del Tema Oscuro */
+    --color-primary: #a766ff;
+    --color-bg-main: #1e1e2f;
+    --color-text: #e0e0e0;
+    --color-card-bg: #2d2d3e;
+    
+    /* Colores de Estado (Ajustados para tema oscuro) */
+    --color-positive: #00e676; /* Verde Brillante */
+    --color-negative: #ff5252; /* Rojo Brillante */
+    --color-neutral: #bdbdbd;
+    --color-bg-positive: rgba(0, 230, 118, 0.15);
+    --color-bg-negative: rgba(255, 82, 82, 0.15);
+    --color-bg-neutral: #3e3e52;
+    
+    /* Botones */
+    --btn-success: #00c853;
+    --btn-danger: #ff1744;
+    --btn-secondary: #757575;
+    --btn-primary-dark: #6200ea; /* NUEVO color para botones matemáticos */
+    
+    /* Espaciado */
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    
+    /* Transiciones */
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Fondo oscuro degradado */
+    background: linear-gradient(135deg, var(--color-bg-main) 0%, #0d0d1a 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-lg);
+    color: var(--color-text);
+}
+
+/* =====================================
+   CONTENEDOR PRINCIPAL
+   ===================================== */
+
+.container {
+    background: var(--color-card-bg); /* Fondo de la tarjeta más oscuro */
+    padding: var(--spacing-xl);
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5); /* Sombra más intensa */
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Borde sutil */
+}
+
+.titulo {
+    font-size: 2rem;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-xl);
+    font-weight: 700;
+}
+
+/* =====================================
+   DISPLAY DEL CONTADOR
+   ===================================== */
+
+.contador-display {
+    background: var(--color-bg-neutral);
+    padding: var(--spacing-xl);
+    border-radius: 15px;
+    margin-bottom: var(--spacing-xl);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.numero {
+    font-size: 5rem;
+    font-weight: 800;
+    color: var(--color-neutral);
+    display: block;
+    transition: var(--transition);
+    position: relative;
+}
+
+/* Estados del número */
+.numero.positivo {
+    color: var(--color-positive);
+    animation: pulso 0.3s ease;
+}
+
+.numero.negativo {
+    color: var(--color-negative);
+    animation: pulso 0.3s ease;
+}
+
+.numero.neutro {
+    color: var(--color-neutral);
+}
+
+/* Animación de pulso (se mantiene) */
+@keyframes pulso {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Cambio de fondo según estado */
+.contador-display.bg-positivo {
+    background: var(--color-bg-positive);
+}
+
+.contador-display.bg-negativo {
+    background: var(--color-bg-negative);
+}
+
+.contador-display.bg-neutro {
+    background: var(--color-bg-neutral);
+}
+
+/* =====================================
+   BOTONES
+   ===================================== */
+
+.botones {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text); /* Texto de botón claro */
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.btn .icono {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Colores de Botones Base */
+.btn-success {
+    background: var(--btn-success);
+}
+
+.btn-success:hover {
+    background: #00a041;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 200, 83, 0.5);
+}
+
+.btn-danger {
+    background: var(--btn-danger);
+}
+
+.btn-danger:hover {
+    background: #d50000;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 23, 68, 0.5);
+}
+
+.btn-secondary {
+    background: var(--btn-secondary);
+}
+
+.btn-secondary:hover {
+    background: #616161;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(117, 117, 117, 0.5);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Botones Bonus */
+.botones-bonus {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.btn-small {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    min-width: 80px; /* Para que tengan un tamaño similar */
+}
+
+/* Botones +5 y -5 */
+.btn-success-light {
+    background: linear-gradient(135deg, var(--btn-success) 0%, #69f0ae 100%);
+    color: #212121;
+}
+
+.btn-success-light:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 200, 83, 0.5);
+}
+
+.btn-danger-light {
+    background: linear-gradient(135deg, var(--btn-danger) 0%, #ff8a80 100%);
+    color: #212121;
+}
+
+.btn-danger-light:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 23, 68, 0.5);
+}
+
+/* NUEVOS ESTILOS PARA BOTONES MATEMÁTICOS (Multiplicar/Dividir) */
+.btn-primary-dark {
+    background: linear-gradient(135deg, var(--btn-primary-dark) 0%, #9012ff 100%);
+    color: white;
+}
+
+.btn-primary-dark:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(98, 0, 234, 0.5);
+}
+
+
+/* =====================================
+   INFORMACIÓN
+   ===================================== */
+
+.info {
+    padding: var(--spacing-md);
+    background: #3e3e52; /* Fondo de info oscuro */
+    border-radius: 10px;
+    border-left: 4px solid var(--color-primary); /* Borde primario */
+}
+
+.info p {
+    color: var(--color-text);
+    font-size: 1rem;
+    margin: 0;
+}
+
+.info strong {
+    color: white;
+    font-weight: 700;
+}
+
+/* =====================================
+   RESPONSIVE (Se mantiene)
+   ===================================== */
+
+@media (max-width: 600px) {
+    .container {
+        padding: var(--spacing-lg);
+    }
+    
+    .titulo {
+        font-size: 1.5rem;
+    }
+    
+    .numero {
+        font-size: 3.5rem;
+    }
+    
+    .botones {
+        flex-direction: column;
+    }
+    
+    .btn {
+        min-width: 100%;
+    }
+    
+    .botones-bonus {
+        flex-wrap: wrap;
+    }
+}
